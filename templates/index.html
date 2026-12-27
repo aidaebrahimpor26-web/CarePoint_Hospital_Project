@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}CarePoint | Better Care, Made Simple{% endblock %}
+{% block content %}
+<section class="hero">
+ <div class="hero-copy"><span class="eyebrow">YOUR HEALTH, OUR PRIORITY</span><h1>Healthcare access,<br><em>made simpler.</em></h1>
+ <p>Book appointments, connect with healthcare professionals, and manage your visits through one simple digital experience.</p>
+ <div class="actions"><a class="btn primary" href="{{ url_for('book') if session.get('role')=='patient' else url_for('register') }}">Book an appointment</a><a class="btn light" href="#services">Explore services</a></div>
+ <div class="trust"><span>✓ Easy appointment requests</span><span>✓ Secure account access</span></div></div>
+ <div class="hero-card"><div class="pulse">✚</div><div class="mini-label">CARE THAT CONNECTS</div><h3>Your next step<br>starts here.</h3><p>One place for appointments and patient services.</p><div class="card-line"><span>Patient-centered care</span><b>●</b></div></div>
+</section>
+<section id="services" class="section"><div class="section-heading"><span class="eyebrow">OUR SERVICES</span><h2>Care for every stage.</h2><p>Explore the medical specialists available in this demonstration system.</p></div>
+<div class="doctor-grid">{% for doctor in doctors %}<article class="doctor-card"><div class="avatar">Dr</div><div><h3>{{ doctor.full_name }}</h3><p>{{ doctor.specialty }}</p><span class="available">Available for booking</span></div></article>{% endfor %}</div></section>
+<section class="cta"><div><span class="eyebrow">GET STARTED</span><h2>Make your next appointment easier.</h2><p>Create a patient account to request and track appointments.</p></div><a class="btn white" href="{{ url_for('register') }}">Create patient account →</a></section>
+{% endblock %}
